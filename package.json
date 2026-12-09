@@ -28,7 +28,8 @@
   ],
   "scripts": {
     "test": "node --test --test-concurrency=1 test/*.test.js",
-    "specimen": "node scripts/specimen.mjs"
+    "specimen": "node scripts/specimen.mjs",
+    "prerelease": "pnpm test"
   },
   "peerDependencies": {
     "@beltype/cicero": "^0.1.17",
