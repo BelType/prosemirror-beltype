@@ -39,5 +39,7 @@ const pdfjs = {
 export default {
   plugins: [pdfjs],
   resolve: { alias: fragview ? { 'prosemirror-fragview/schema-generic': `${fragview}/harness/schema-generic.js`, 'prosemirror-fragview': `${fragview}/src/index.js` } : {}, dedupe: ['prosemirror-model', 'prosemirror-state', 'prosemirror-transform'] },
+  // Every page's imports are found before the first is served: one found later makes Vite reload the page under a running test, on a cold cache.
+  optimizeDeps: { entries: ['harness/*.js', 'test/*.fixtures.js'] },
   server: { cors: true, fs: { allow: [root, linked('@beltype/cicero'), fragview ?? linked('prosemirror-fragview')] } },
 };

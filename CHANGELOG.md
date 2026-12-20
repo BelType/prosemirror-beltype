@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Needs prosemirror-fragview 0.1.6, for `settleAdjoin`.
+The dev dependency moves to prosemirror-fragview 0.1.6, and the peer range to `^0.1.6`, for `settleAdjoin`.
 
 - **A paragraph that opens a page inside a box with a top padding or a top border keeps its top margin, as in the CLI round.** The renderer's `adjoin` took the margin off every box that opens at the cut, so the page began up to a margin too high and could cut elsewhere. The chain is settled by fragview's `settleAdjoin` on the law copy, whose words the trial takes, and again on the page's own slice.
 - **The margin below a box whose end gap alone crossed the page is kept, as in the CLI round**, in the flow and in a row's items. The empty piece that box leaves stands between the page's edge and the content, so nothing there adjoins the break (`renderAfter`).
