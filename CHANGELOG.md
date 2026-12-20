@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.5 (2026-12-20)
 
 The dev dependency moves to prosemirror-fragview 0.1.6, and the peer range to `^0.1.6`, for `settleAdjoin`.
 
