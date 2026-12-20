@@ -30,7 +30,7 @@
  * @packageDocumentation
  */
 
-import { openedAt, pointAt, posAt } from 'prosemirror-fragview';
+import { openedAt, pointAt, posAt, settleAdjoin } from 'prosemirror-fragview';
 import { addWord, AWAY, ADJOIN, ARTIFACT, END, FRAGMENT, SPLIT, hasWord, removeWord } from '@beltype/cicero/fragmentation';
 import { createMeasureContext, awaitFonts, awaitCloneImages } from '@beltype/cicero/fragmentation';
 import { takeReport } from '@beltype/cicero/fragmentation';
@@ -46,7 +46,7 @@ import { copyOf, isFixedBox, noteSource } from '@beltype/cicero/fragmentation';
 import { presentation } from '@beltype/cicero/fragmentation';
 import '@beltype/cicero/page';
 import { firstSpan, conditionOf, hintAfter, hintAfterBlank, enter, verdictPosition, wholeAfter, advances, inFlowStart, carriedHint, startFrom, endsNowhere } from './turn.js';
-import { Positions, nodeDom, nodeStart, continueAsShell, endAsShell, endFirstFragment, wrapResumed, seatPieces, seatHeaders, seatFooters, declineHeader, tallGroups, openAt, shellsOf, endsOf, pinTracks } from './shells.js';
+import { Positions, nodeDom, nodeStart, continueAsShell, endAsShell, endFirstFragment, wrapResumed, renderAfter, seatPieces, seatHeaders, seatFooters, declineHeader, tallGroups, openAt, shellsOf, endsOf, pinTracks } from './shells.js';
 import { stateOfPage, runningPlaced, sameElements } from './originals.js';
 
 /** @import { Node as PMNode } from 'prosemirror-model' */
@@ -818,8 +818,8 @@ export class CiceroPage {
    * @returns {Trial}
    */
   trial(doc, from, end, render, forced, start, holder) {
-    const trial = render(doc, from, end);
-    const law = render(doc, from, end);
+    const trial = renderAfter(render, doc, from, end, start.shell);
+    const law = renderAfter(render, doc, from, end, start.shell);
     const tp = new Positions(trial.positions);
     const lp = new Positions(law.positions);
     if (start.pieces) {
@@ -836,8 +836,11 @@ export class CiceroPage {
     for (let x = a.nextNode(), y = b.nextNode(); x && y; x = a.nextNode(), y = b.nextNode()) lawOf.set(/** @type {Element} */ (x), /** @type {Element} */ (y));
     const lawRoot = holder;
     lawRoot.replaceChildren(law.fragment);
+    // The margins that adjoin the break, read where there is a style to read, on the law copy; the trial takes its words.
+    settleAdjoin(lawRoot, { attribute: 'data-beltype' });
     for (const [x, y] of lawOf) {
-      if (forced) { removeWord(x, ADJOIN); removeWord(y, ADJOIN); }
+      if (forced) removeWord(y, ADJOIN);
+      if (hasWord(y, ADJOIN)) addWord(x, ADJOIN); else removeWord(x, ADJOIN);
       if (isFixedBox(y)) { addWord(x, AWAY); addWord(y, AWAY); }
     }
     // A group repeats where it lays out as a header group (the engine's `mayRepeat`), asked of the law copy now that it is in the document.
@@ -1214,7 +1217,7 @@ export class CiceroPage {
    */
   page(doc, from, render, t, start, cut, tracks, extPx = 0, feet = []) {
     const end = cut.end ?? (cut.to == null ? null : openedAt(doc, cut.to));
-    const rendered = render(doc, from, end);
+    const rendered = renderAfter(render, doc, from, end, start.shell);
     const positions = new Positions(rendered.positions);
     const root = rendered.fragment;
     seatPieces(root, positions, doc, render, cut.pieces ?? start.pieces ?? []);
@@ -1245,6 +1248,7 @@ export class CiceroPage {
     this.rendered = rendered;
     const staging = lawHolder(this.doc, '__prosemirror-beltype-staging');
     staging.replaceChildren(rendered.fragment);
+    settleAdjoin(staging, { attribute: 'data-beltype' });
     presentTree(staging, rendered.positions);
     this.dom.setContent(...staging.childNodes);
     for (const node of /** @type {Element[]} */ (this.given())) {

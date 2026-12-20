@@ -50,7 +50,10 @@ export function readPages(pages) {
     const objects = slot.assignedElements({ flatten: true }).flatMap((el) => [...(el.matches('object') ? [el] : []), ...el.querySelectorAll('object')]).map((o) => ({ is: o.getAttribute('is') ?? o.getAttribute('type'), size: [Math.round(o.getBoundingClientRect().width), Math.round(o.getBoundingClientRect().height)] }));
     // The height of each table piece the page shows: what a repeated header or footer group adds to a piece moves no word and shows only here.
     const tables = slot.assignedElements({ flatten: true }).flatMap((el) => [...(el.matches('table') ? [el] : []), ...el.querySelectorAll('table')]).map((t) => Math.round(t.getBoundingClientRect().height * 10) / 10).filter(Boolean);
-    return { first: words[0] ?? null, last: words.at(-1) ?? null, count: words.length, size: [Math.round(page.getBoundingClientRect().width), Math.round(page.getBoundingClientRect().height)], ...(objects.length ? { objects } : {}), ...(tables.length ? { tables } : {}) };
+    // How far below the page's top each shown paragraph stands: a margin kept on one side and truncated on the other moves every line and may move no word.
+    const top = page.getBoundingClientRect().top;
+    const tops = slot.assignedElements({ flatten: true }).flatMap((el) => [...(el.matches('p') ? [el] : []), ...el.querySelectorAll('p')]).filter((p) => p.getClientRects().length).map((p) => Math.round(p.getBoundingClientRect().top - top));
+    return { first: words[0] ?? null, last: words.at(-1) ?? null, count: words.length, size: [Math.round(page.getBoundingClientRect().width), Math.round(page.getBoundingClientRect().height)], ...(objects.length ? { objects } : {}), ...(tables.length ? { tables } : {}), tops };
   });
 }
 

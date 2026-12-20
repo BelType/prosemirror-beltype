@@ -228,6 +228,21 @@ export function wrapResumed(root, positions, doc, at, lawOf) {
 }
 
 /**
+ * Render what follows a cut. After a blank shell the slice begins below what the box has left, its empty piece standing between the page's edge and the content, so no margin there adjoins the break and the renderer's `adjoin` is taken off; the engine, too, truncates after a bare path alone (`mutateToContinuation`).
+ * @param {(doc: PMNode, from: number, to: number | null) => RenderedSlice} render
+ * @param {PMNode} doc
+ * @param {number} from
+ * @param {number | null} to
+ * @param {Shell | null} [shell] The shell the cut left, if any.
+ * @returns {RenderedSlice}
+ */
+export function renderAfter(render, doc, from, to, shell) {
+  const slice = render(doc, from, to);
+  if (shell?.paint === null) for (const el of slice.fragment.querySelectorAll('*')) removeWord(el, ADJOIN);
+  return slice;
+}
+
+/**
  * Seat a row's pieces in a rendered slice: each item rendered on its own over its range and swapped in for the element the slice shows it with, or emptied, or made a shell. The structural half only: a painted or blank shell of a piece is the caller's (`shellsOf`), after the slice is paired with its law copy.
  * @param {Element | DocumentFragment} root
  * @param {Positions} positions The slice's positions; each piece's render is added to them.
@@ -246,7 +261,7 @@ export function seatPieces(root, positions, doc, render, pieces) {
     const node = /** @type {PMNode} */ (doc.nodeAt(piece.pos));
     const to = piece.to ?? piece.pos + node.nodeSize;
     if (to <= piece.from) { at.replaceChildren(); continue; }
-    const own = render(doc, piece.from, to);
+    const own = renderAfter(render, doc, piece.from, to, piece.shell);
     const el = nodeDom(own.fragment, own.positions, doc, piece.pos);
     if (!el) { ok = false; continue; }
     positions.maps.push(own.positions);

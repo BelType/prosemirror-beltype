@@ -166,7 +166,7 @@ Each entry: what is wrong as the reader sees it; where it was seen (demo, act, U
 
 ### A table piece's height is not the CLI's in three fixtures
 
-- **Seen**: 2026-11-15, by the harness's `readPages`, which reads each table piece's height since that day; no word moves in any of the three. `fixtures/header`, page 4: a separated table whose first piece holds only its header group at the page's foot is 67.5 px in the CLI and 42.2 px here. `fixtures/row`, page 3: a table piece of 461.6 px against 453. `fixtures/page-names`, page 2: 461.7 px against 461.2.
+- **Seen**: 2026-11-15, by the harness's `readPages`, which reads each table piece's height since that day; no word moves in any of the three. `fixtures/header`, page 4: a separated table whose first piece holds only its header group at the page's foot is 67.5 px in the CLI and 42.2 px here. `fixtures/row`, page 3: a table piece of 461.6 px against 453. `fixtures/page-names`, page 2: 461.7 px against 461.2. And 2026-12-20, `fixtures/adjoin-row`, 38 of 68 pages: the engine writes the page's piece of the row as each cell's height, and here no such height is written on a cell that shows content, and a spent cell keeps the whole of what it has left (page 2: 418 px against 260).
 - **Layer**: the Cicero page, `src/shells.js` (`endFirstFragment`, `pinTracks`), unless the cause says otherwise.
 - **Fix**: not looked for. The first is 25.3 px, about a row: the CLI may keep a put-away row's room in a piece that ends before the first row.
 - **State**: OPEN. The cause of none of the three is known.

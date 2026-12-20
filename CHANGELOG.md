@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+The dev dependency moves to prosemirror-fragview 0.1.6, and the peer range to `^0.1.6`, for `settleAdjoin`.
+
+- **A paragraph that opens a page inside a box with a top padding or a top border keeps its top margin, as in the CLI round.** The renderer's `adjoin` took the margin off every box that opens at the cut, so the page began up to a margin too high and could cut elsewhere. The chain is settled by fragview's `settleAdjoin` on the law copy, whose words the trial takes, and again on the page's own slice.
+- **The margin below a box whose end gap alone crossed the page is kept, as in the CLI round**, in the flow and in a row's items. The empty piece that box leaves stands between the page's edge and the content, so nothing there adjoins the break (`renderAfter`).
+- Both are held by `test/adjoin.test.js`, which compares every page of `fixtures/adjoin` and `fixtures/adjoin-row` with the CLI round's, the place of each paragraph included (`readPages` reads it now, as `tops`).
+
 ## 0.1.4 (2026-12-01)
 
 - **A table whose drawing writes a `<colgroup>` is cut between its rows, wherever the page's edge falls in it** (2026-11-23, found in the ADM2 editor: a delibera whose Tiptap table writes five `<col>`s filled six pages where the CLI round fills four, two of them empty, with `a C verdict mapped to no position`). Chromium gives a `<col>` a box as tall as its table, and the engine offered a break between two of them, which moves nothing. Fixed in Cicero 0.1.17, which lists column boxes as no block's children; the dev dependency moves to it, and the peer range to `^0.1.17`. `test/colgroup.test.js` moves the table down the page a line at a time, and `fixtures/colgroup` is the reduced document, which Cicero's own run refused before.
