@@ -19,8 +19,7 @@ import { canSplit, canJoin, findWrapping, liftTarget } from 'prosemirror-transfo
 import { FragmentedView, dirtied } from 'prosemirror-fragview';
 import * as g from 'prosemirror-fragview/schema-generic';
 import { ciceroContainers, ledger, ledgerKey, wordsOf, firstDifference } from '../src/index.js';
-import { findSites } from '@beltype/cicero/internal/reads';
-import { sheetReach } from '@beltype/cicero/internal/capture';
+import { findSites, sheetReach } from '@beltype/cicero/fragmentation';
 import { topLevelReach } from '@beltype/cicero/fragmentation';
 
 /** The guard a host runs before writing a PDF, here between the view's pages and the CLI's. */

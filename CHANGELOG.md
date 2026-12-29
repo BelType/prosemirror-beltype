@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 (2026-12-29)
+
+- **Cicero 0.1.18, as the development pin and as the peer.** The peer version is exact now, where it was `^0.1.17`: the view uses functions that Cicero keeps to itself and may change in any version.
+- The harness takes `findSites` and `sheetReach` from Cicero's public `./fragmentation`.
+- `prerelease` begins with `pnpm install --frozen-lockfile`.
+
 ## 0.1.5 (2026-12-20)
 
 The dev dependency moves to prosemirror-fragview 0.1.6, and the peer range to `^0.1.6`, for `settleAdjoin`.
